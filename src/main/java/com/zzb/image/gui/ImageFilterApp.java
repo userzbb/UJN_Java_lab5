@@ -62,14 +62,9 @@ public class ImageFilterApp {
     }
 
     /**
-     * 创建并显示 GUI（仅在非 headless 环境下调用）
+     * 创建并显示 GUI（必须在 EDT 上调用）
      */
     public void show() {
-        if (GraphicsEnvironment.isHeadless()) {
-            System.out.println("[ImageFilterApp] 无头模式，跳过 GUI 显示");
-            return;
-        }
-
         // 创建图像面板
         originalPanel = new ImagePanel("原始图像");
         spectrumPanel = new ImagePanel("幅度谱");
