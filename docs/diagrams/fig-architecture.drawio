@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="29.7.9">
+  <diagram name="系统架构图">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="650">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- GUI Layer Swimlane -->
+        <mxCell id="gui-layer" value="GUI Layer (Swing)" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="770" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="gui-app" value="ImageFilterApp&#xa;(主窗口)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="gui-layer">
+          <mxGeometry x="30" y="40" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="gui-p1" value="ImagePanel&#xa;×4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="gui-layer">
+          <mxGeometry x="200" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="gui-chooser" value="JFileChooser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="gui-layer">
+          <mxGeometry x="350" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="gui-control" value="JSlider&#xa;JComboBox&#xa;JMenuBar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="gui-layer">
+          <mxGeometry x="490" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="gui-runner" value="AppRunner&#xa;(CommandLineRunner)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="gui-layer">
+          <mxGeometry x="640" y="40" width="110" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Event Layer Swimlane -->
+        <mxCell id="event-layer" value="Event Layer (Spring Application Events)" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="770" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="evt-loaded" value="ImageLoadedEvent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="event-layer">
+          <mxGeometry x="60" y="45" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="evt-filter" value="FilterParamChangedEvent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="event-layer">
+          <mxGeometry x="60" y="95" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="evt-listener1" value="ImageLoadedListener&#xa;implements ApplicationListener" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="event-layer">
+          <mxGeometry x="280" y="40" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="evt-listener2" value="FilterParamListener&#xa;@EventListener 注解" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="event-layer">
+          <mxGeometry x="280" y="105" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="evt-pub" value="ApplicationEventPublisher" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="event-layer">
+          <mxGeometry x="540" y="50" width="160" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Service Layer Swimlane -->
+        <mxCell id="svc-layer" value="Service Layer (Spring @Service)" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="310" width="770" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc-io" value="ImageIOService&#xa;图像加载/保存/格式转换&#xa;幅度谱可视化" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="svc-layer">
+          <mxGeometry x="30" y="40" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc-fft" value="FourierTransformService&#xa;2D FFT / IFFT&#xa;频谱中心化 (fftshift)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="svc-layer">
+          <mxGeometry x="260" y="40" width="210" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="svc-filter" value="FrequencyFilterService&#xa;滤波器生成 (理想/高斯/巴特沃斯)&#xa;低通/高通/带通 → 频域施加" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="svc-layer">
+          <mxGeometry x="500" y="40" width="240" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- External Libs Layer -->
+        <mxCell id="lib-layer" value="External Libraries" style="swimlane;startSize=30;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="770" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="lib-jt" value="JTransforms 3.1&#xa;(二维 FFT 计算)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontStyle=1;" vertex="1" parent="lib-layer">
+          <mxGeometry x="60" y="40" width="160" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="lib-io" value="javax.imageio&#xa;(图像 I/O)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="lib-layer">
+          <mxGeometry x="270" y="40" width="140" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="lib-swing" value="javax.swing&#xa;(GUI 组件)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="lib-layer">
+          <mxGeometry x="460" y="40" width="140" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="lib-spring" value="Spring Boot 4.0.6&#xa;(IoC / Events)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="lib-layer">
+          <mxGeometry x="640" y="40" width="120" height="55" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

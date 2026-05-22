@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="29.7.9">
+  <diagram name="数据流图">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="700">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 顶部箭头 -->
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 1: User opens file -->
+        <mxCell id="n1" value="用户打开图片&#xa;(JFileChooser)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="310" y="30" width="160" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow -->
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 2: ImageIOService -->
+        <mxCell id="n2" value="ImageIOService&#xa;loadImage()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="110" width="160" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow -->
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 3: publish event 1 -->
+        <mxCell id="n3" value="发布 ImageLoadedEvent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="295" y="190" width="190" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow -->
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 4: Listener 1 -->
+        <mxCell id="n4" value="ImageLoadedListener&#xa;onApplicationEvent()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="285" y="265" width="210" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow to FFT -->
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 5: FFT -->
+        <mxCell id="n5" value="FourierTransformService&#xa;forwardTransform()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="275" y="345" width="230" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow to display -->
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 6: Show spectrum + store data -->
+        <mxCell id="n6" value="显示幅度谱 / 存储频谱数据" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="295" y="425" width="190" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Divider -->
+        <mxCell id="div" value="" style="line;strokeWidth=2;html=1;dashed=1;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="40" y="500" width="700" height="10" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 7: User adjusts slider -->
+        <mxCell id="n7" value="用户拖动滑块&#xa;(50ms 防抖)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="310" y="525" width="160" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n7" target="n8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 8: publish event 2 -->
+        <mxCell id="n8" value="发布 FilterParamChangedEvent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="285" y="600" width="210" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n8" target="n9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Row 9: Listener 2 -->
+        <mxCell id="n9" value="FilterParamListener&#xa;@EventListener" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="295" y="672" width="190" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Branch to 3 steps -->
+        <mxCell id="e9a" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="n9" target="n10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9b" value="2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n10" target="n11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9c" value="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n11" target="n12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Step 1: generate filter -->
+        <mxCell id="n10" value="generateFilter()&#xa;生成滤波器蒙版" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="760" width="180" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Step 2: apply filter -->
+        <mxCell id="n11" value="applyFilter()&#xa;频域相乘" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="760" width="180" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Step 3: IFFT -->
+        <mxCell id="n12" value="inverseTransform()&#xa;IFFT 还原" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="760" width="180" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="leg-gui" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-gui-t" value="GUI 层" style="text;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="517" width="50" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-evt" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="120" y="520" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-evt-t" value="事件" style="text;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="145" y="517" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-lsn" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="190" y="520" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-lsn-t" value="监听器" style="text;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="215" y="517" width="45" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-svc" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="265" y="520" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-svc-t" value="Service 层" style="text;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="290" y="517" width="60" height="20" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

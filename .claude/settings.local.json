@@ -3,7 +3,16 @@
     "allow": [
       "Bash(./mvnw clean:*)",
       "Bash(./mvnw test:*)",
-      "Bash(./mvnw spring-boot:run)"
+      "Bash(./mvnw spring-boot:run)",
+      "Bash(where pandoc:*)",
+      "Bash(pandoc docs/实验报告.md -o docs/实验报告.docx --from markdown --to docx)",
+      "Read(//f/Program Files/draw.io/**)",
+      "Bash(\"F:/Program Files/draw.io/draw.io.exe\" --version)",
+      "Bash(F:/Program Files/draw.io/draw.io.exe:*)",
+      "Bash(pandoc \"docs/实验报告.md\" -o \"docs/实验报告.docx\" --from markdown --to docx --resource-path=\"docs\")",
+      "Bash(rm:*)",
+      "Bash(pandoc \"docs/实验报告.md\" -o \"docs/实验报告_v2.docx\" --from markdown --to docx --resource-path=\"docs\")",
+      "Bash(ls:*)"
     ]
   }
 }

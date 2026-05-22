@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="29.7.9">
+  <diagram name="类图">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="750">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ====== Top row: Service classes ====== -->
+
+        <!-- ImageIOService -->
+        <mxCell id="svc-io" value="&lt;&lt;Service&gt;&gt;&#xa;ImageIOService&#xa;─────────────────&#xa;+ loadImage(File): BufferedImage&#xa;+ saveImage(BufferedImage, File)&#xa;+ toGrayscaleArray(BufferedImage)&#xa;+ arrayToImage(double[][])&#xa;+ toMagnitudeSpectrum(r,i)&#xa;+ maskToImage(double[][])" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;spacingLeft=5;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="20" y="30" width="280" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- FourierTransformService -->
+        <mxCell id="svc-fft" value="&lt;&lt;Service&gt;&gt;&#xa;FourierTransformService&#xa;─────────────────&#xa;+ forwardTransform(double[][]): ComplexResult&#xa;+ inverseTransform(r,i): double[][]&#xa;+ fftShift(double[][])&#xa;+ ComplexResult (inner class)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;spacingLeft=5;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="320" y="30" width="280" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- FrequencyFilterService -->
+        <mxCell id="svc-filter" value="&lt;&lt;Service&gt;&gt;&#xa;FrequencyFilterService&#xa;─────────────────&#xa;+ generateFilter(w, h, params): double[][]&#xa;+ applyFilter(real, imag, mask)&#xa;─ lowPass()  ─ highPass()&#xa;─ bandPass()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;spacingLeft=5;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="620" y="30" width="260" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- ====== Middle row: Events ====== -->
+
+        <!-- ImageLoadedEvent -->
+        <mxCell id="evt-img" value="&lt;&lt;ApplicationEvent&gt;&gt;&#xa;ImageLoadedEvent&#xa;─────────────────&#xa;─ image: BufferedImage&#xa;─ filePath: String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=5;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="100" y="220" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- FilterParamChangedEvent -->
+        <mxCell id="evt-filter" value="&lt;&lt;ApplicationEvent&gt;&gt;&#xa;FilterParamChangedEvent&#xa;─────────────────&#xa;─ params: FilterParams" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=5;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="550" y="220" width="230" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- ====== Bottom row: Listeners + GUI ====== -->
+
+        <!-- ImageLoadedListener -->
+        <mxCell id="lsn-img" value="&lt;&lt;Component&gt;&gt;&#xa;ImageLoadedListener&#xa;─────────────────&#xa;implements&#xa;ApplicationListener&lt;ImageLoadedEvent&gt;&#xa;─────────────────&#xa;+ onApplicationEvent(event)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;align=left;spacingLeft=5;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="80" y="370" width="260" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- FilterParamListener -->
+        <mxCell id="lsn-param" value="&lt;&lt;Component&gt;&gt;&#xa;FilterParamListener&#xa;─────────────────&#xa;@EventListener&#xa;─────────────────&#xa;+ onFilterParamChanged(event)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;align=left;spacingLeft=5;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="520" y="370" width="260" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- ImageFilterApp -->
+        <mxCell id="gui-app" value="&lt;&lt;Component&gt;&gt;&#xa;ImageFilterApp&#xa;─────────────────&#xa;─ originalPanel: ImagePanel&#xa;─ spectrumPanel: ImagePanel&#xa;─ maskPanel: ImagePanel&#xa;─ resultPanel: ImagePanel&#xa;─────────────────&#xa;+ show()&#xa;+ setOriginalImage()&#xa;+ setSpectrumImage()&#xa;+ setFilterMaskImage()&#xa;+ setResultImage()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=5;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="80" y="540" width="220" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- FilterParams -->
+        <mxCell id="model-params" value="&lt;&lt;Value Object&gt;&gt;&#xa;FilterParams&#xa;─────────────────&#xa;─ filterType: FilterType&#xa;─ filterMode: FilterMode&#xa;─ cutoffFreq: double&#xa;─ order: int&#xa;─ bandwidth: double" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;spacingLeft=5;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="560" y="540" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- ====== Edges ====== -->
+
+        <!-- ImageLoadedEvent → ImageLoadedListener (listens) -->
+        <mxCell id="edge1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="evt-img" target="lsn-img">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- FilterParamChangedEvent → FilterParamListener -->
+        <mxCell id="edge2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="evt-filter" target="lsn-param">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ImageLoadedListener uses ImageIOService -->
+        <mxCell id="edge3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;exitX=0;exitY=0.5;entryX=1;entryY=0.75;" edge="1" parent="1" source="lsn-img" target="svc-io">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ImageLoadedListener uses FourierTransformService -->
+        <mxCell id="edge4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="lsn-img" target="svc-fft">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- FilterParamListener uses FrequencyFilterService -->
+        <mxCell id="edge5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;exitX=0;exitY=0.3;entryX=1;entryY=0.3;" edge="1" parent="1" source="lsn-param" target="svc-filter">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- FilterParamListener uses FourierTransformService -->
+        <mxCell id="edge6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;exitX=0;exitY=0.7;entryX=1;entryY=0.7;" edge="1" parent="1" source="lsn-param" target="svc-fft">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ImageLoadedListener updates ImageFilterApp -->
+        <mxCell id="edge7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="lsn-img" target="gui-app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- FilterParamListener updates ImageFilterApp -->
+        <mxCell id="edge8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;entryX=0.7;entryY=0;" edge="1" parent="1" source="lsn-param" target="gui-app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- FilterParamChangedEvent uses FilterParams -->
+        <mxCell id="edge9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="evt-filter" target="model-params">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
